@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="dashboard-header">
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">🌙 Dark</button>
+  </header>
+
+  <main class="dashboard-grid">
+    <!-- Greeting Widget -->
+    <section class="widget widget--greeting" aria-label="Greeting">
+      <div id="greeting-time" class="greeting-time">00:00</div>
+      <div id="greeting-date" class="greeting-date"></div>
+      <div id="greeting-message" class="greeting-message">Good Morning</div>
+      <form id="name-form" class="name-form">
+        <input
+          type="text"
+          id="name-input"
+          class="name-input"
+          placeholder="Enter your name"
+          aria-label="Your name"
+          maxlength="50"
+        />
+        <button type="submit" class="btn btn--small">Set Name</button>
+      </form>
+    </section>
+
+    <!-- Focus Timer Widget -->
+    <section class="widget widget--timer" aria-label="Focus Timer">
+      <h2 class="widget-title">Focus Timer</h2>
+      <div id="timer-display" class="timer-display">25:00</div>
+      <div class="timer-controls">
+        <button id="timer-start" class="btn">Start</button>
+        <button id="timer-stop" class="btn">Stop</button>
+        <button id="timer-reset" class="btn">Reset</button>
+      </div>
+      <div id="timer-signal" class="timer-signal" hidden>Time's up!</div>
+    </section>
+
+    <!-- To-Do List Widget -->
+    <section class="widget widget--todo" aria-label="To-Do List">
+      <h2 class="widget-title">To-Do</h2>
+      <form id="todo-form" class="todo-form">
+        <input
+          type="text"
+          id="todo-input"
+          class="todo-input"
+          placeholder="Add a task…"
+          aria-label="New task"
+        />
+        <button type="submit" class="btn btn--small">Add</button>
+      </form>
+      <div id="todo-validation" class="validation-msg" role="alert" hidden></div>
+      <div class="todo-sort">
+        <label for="sort-order">Sort:</label>
+        <select id="sort-order" aria-label="Sort order">
+          <option value="date">Date</option>
+          <option value="alpha">A–Z</option>
+          <option value="completion">Completion</option>
+        </select>
+      </div>
+      <ul id="todo-list" class="todo-list" aria-label="Tasks"></ul>
+    </section>
+
+    <!-- Quick Links Widget -->
+    <section class="widget widget--links" aria-label="Quick Links">
+      <h2 class="widget-title">Quick Links</h2>
+      <form id="link-form" class="link-form">
+        <input
+          type="text"
+          id="link-label"
+          class="link-input"
+          placeholder="Label"
+          aria-label="Link label"
+        />
+        <input
+          type="text"
+          id="link-url"
+          class="link-input"
+          placeholder="https://…"
+          aria-label="Link URL"
+        />
+        <button type="submit" class="btn btn--small">Add</button>
+      </form>
+      <div id="link-validation" class="validation-msg" role="alert" hidden></div>
+      <ul id="links-list" class="links-list" aria-label="Quick links"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
